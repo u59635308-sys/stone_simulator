@@ -8,7 +8,8 @@ on:
   workflow_dispatch:
 
 jobs:
-  build-and-deploy:
+  build:
+    name: Build and upload artifact
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -19,13 +20,22 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      # No build step needed: this repo is a static site (index.html at repo root).
-      # If you add a build step later, replace the upload path with the build output folder.
-
+      # No build step needed for this repo (static index.html at root).
       - name: Upload artifact for GitHub Pages
         uses: actions/upload-pages-artifact@v3
         with:
           path: ./
+          name: site-artifact
 
+  deploy:
+    name: Deploy to GitHub Pages
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+
+    steps:
       - name: Deploy to GitHub Pages
         uses: actions/deploy-pages@v1
