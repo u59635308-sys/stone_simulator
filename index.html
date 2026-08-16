@@ -350,7 +350,7 @@ function createStore(initialState) {
 const PRICES = { pond: 50, tree: 20, animal: 100, statue: 500000 };
 const TREE_PRICE_GROWTH = 1.15;
 const ANIMAL_PRICE_GROWTH = 1.35;
-const LIMITS = { MAX_TREES: 24, MAX_ANIMALS: 6 };
+const LIMITS = { MAX_TREES: 24, MAX_ANIMALS: 12 };
 
 // --- Звуковые скины клика: список доступных для покупки тембров.
 // 'stone' — базовый, выдан всем бесплатно по умолчанию.
@@ -1030,6 +1030,7 @@ const actions = {
       coins: s.coins - animalPrice,
       animalCount: s.animalCount + 1,
       animalPrice: Math.ceil(animalPrice * ANIMAL_PRICE_GROWTH),
+      passiveIncome: s.passiveIncome + 25,
     }));
     soundSystem.playPurchase();
     return true;
